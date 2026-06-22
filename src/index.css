@@ -1,0 +1,116 @@
+/* ① Tailwind CSS v4 — single import replaces the old @tailwind directives */
+@import "tailwindcss";
+
+/* ② Google Fonts — Inter for body text, Outfit for headings */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap");
+
+/* ③ CSS custom properties (design tokens) */
+:root {
+  --navy:      #0a1628;       /* darkest background */
+  --navy-mid:  #0d1f3c;
+  --cerulean:  #1a6fa8;       /* main accent blue */
+  --teal:      #14b8a6;       /* teal highlight */
+  --gold:      #c9a84c;       /* warm gold accent */
+  --silver:    #94a3b8;       /* muted text */
+  --glass-bg:  rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+}
+
+/* ④ Global reset & base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--navy);
+  color: #e2e8f0;
+  overflow-x: hidden;        /* prevent horizontal scroll from animations */
+}
+
+/* ⑤ Custom keyframe animations (used in HeroSection via Tailwind classes or inline styles) */
+
+/* Subtle floating up-and-down for the 3D canvas / orb */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+/* Gentle pulsing glow ring */
+@keyframes pulse-ring {
+  0%        { transform: scale(0.95); opacity: 0.6; }
+  70%       { transform: scale(1.15); opacity: 0; }
+  100%      { transform: scale(0.95); opacity: 0; }
+}
+
+/* Slow rotation for decorative orbit circles */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Shimmer sweep over the CTA button */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Blinking cursor for the typewriter effect */
+@keyframes blink-cursor {
+  0%, 100% { border-color: var(--teal); }
+  50%       { border-color: transparent; }
+}
+
+/* Particle drift (used on pseudo-element particles) */
+@keyframes drift {
+  0%   { transform: translateY(0)   translateX(0)   opacity(1); }
+  100% { transform: translateY(-60px) translateX(20px) opacity(0); }
+}
+
+/* Particle drift for feature card floating dots */
+@keyframes particle-drift {
+  0%   { transform: translateY(0px) translateX(0px); opacity: 0.4; }
+  50%  { transform: translateY(-8px) translateX(4px); opacity: 0.7; }
+  100% { transform: translateY(-4px) translateX(-4px); opacity: 0.3; }
+}
+
+
+/* ⑥ Utility classes used directly in JSX */
+
+/* Glassmorphism card */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Floating animation */
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+/* Pulse ring */
+.animate-pulse-ring { animation: pulse-ring 2s cubic-bezier(0.455,0.03,0.515,0.955) infinite; }
+
+/* Slow spin */
+.animate-spin-slow { animation: spin-slow 12s linear infinite; }
+.animate-spin-slower { animation: spin-slow 20s linear infinite reverse; }
+
+/* CTA shimmer button */
+.btn-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--cerulean) 0%,
+    #2196c4 30%,
+    var(--teal) 50%,
+    #2196c4 70%,
+    var(--cerulean) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Typewriter cursor */
+.typewriter {
+  border-right: 3px solid var(--teal);
+  animation: blink-cursor 0.8s step-end infinite;
+}
